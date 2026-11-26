@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.log
+*.dll
+*.dat
+*.dmp
+*.zip
+.env
+.env.*
+
+!downloads/PhasJournal_*.zip

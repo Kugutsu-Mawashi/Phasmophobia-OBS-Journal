@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>PhasJournal</title>
+<style>
+  body {background:#101114;color:#eee;font:16px Arial,sans-serif;margin:30px;max-width:860px}
+  a {color:#faa5ae} button {padding:12px;margin:6px;background:#28292d;color:white;border:1px solid #a3192d;cursor:pointer}
+  table {border-collapse:collapse;width:100%;margin:20px 0} td,th {border:1px solid #444;padding:9px;text-align:left}
+  #status {padding:14px;background:#25262a} .note {color:#bbb;line-height:1.6}
+</style>
+<h1>PhasJournal v2.02.00</h1>
+<p id="difficulty" style="color:#ff334d;font-weight:800">—</p>
+<p id="status">Connecting…</p>
+<p id="overlay-status">Waiting for an overlay connection…</p>
+<p>Local OBS browser source: <a href="/overlay?v=2.02.00" target="_blank">http://127.0.0.1:8765/overlay?v=2.02.00</a></p>
+<p class="note">Set the browser source to 1920 × 1080. The overlay stays transparent.
+  Your seven evidence icons follow the journal. The controls below operate the three extra icons
+  in the <strong>local version</strong>. Their states are stored in the bridge and shared with OBS.
+  The StreamElements version continues to use your broadcaster chat commands.</p>
+<div><button data-command="!aw">Male symbol (!aw)</button><button data-command="!as">Footprints (!as)</button>
+  <button data-command="!am">Mist (!am)</button><button data-command="!re">Reset extras (!re)</button></div>
+<form id="command-form"><input id="command" placeholder="!aw, !as, !am or !re" aria-label="Overlay command"><button type="submit">Apply command</button></form>
+<p id="command-status">Use the buttons or enter a command above.</p>
+<p id="extra-status"></p>
+<p class="note">These buttons do not send chat messages or change the game. The local version does not connect to Twitch chat.
+  !re clears the extra icons. Local and StreamElements extra-icon states are independent.</p>
+<table><thead><tr><th>Evidence</th><th>Your journal mark</th></tr></thead><tbody id="marks"></tbody></table>
+<p class="note">To test: open a contract, open Evidence in your journal, tick one item, cross it out, then unmark it.
+  The table and overlay should show each change in about half a second. If selections are unavailable,
+  open the journal once and check the message above and the bridge console.</p>
+<script>
+const labels={'emf-5':'EMF 5','uv-handprint':'Ultraviolet',writing:'Ghost Writing',freezing:'Freezing Temperatures',dots:'DOTS',orbs:'Ghost Orbs','spirit-box':'Spirit Box'};
+const token='__CONTROL_TOKEN__';
+async function command(text){
+  try{
+    const response=await fetch('/command',{method:'POST',headers:{'Content-Type':'application/json','X-Phasmo-Control':token},body:JSON.stringify({command:text})});
+    const data=await response.json();if(!response.ok)throw new Error(data.error||'Command rejected');
+    document.getElementById('command-status').textContent='Applied '+text+' — OBS receives it on its next update.';
+    show(data);
+  }catch(e){document.getElementById('command-status').textContent=e.message;}
+}
+document.querySelectorAll('button[data-command]').forEach(b=>b.onclick=()=>command(b.dataset.command));
+document.getElementById('command-form').onsubmit=event=>{event.preventDefault();command(document.getElementById('command').value.trim());};
+function show(s){
+  document.getElementById('status').textContent=s.note;
+  document.getElementById('difficulty').textContent=(s.available && s.difficulty?s.difficulty:'—');
+  const age=s.overlay_last_seen_seconds;
+  document.getElementById('overlay-status').textContent=age===null?'No local overlay connected. Set the OBS URL to /overlay?v=2.02.00 and refresh its cache.':age<3?'Overlay connected — last update '+age+' seconds ago.':'Overlay stopped polling — last update '+age+' seconds ago. Refresh the OBS source.';
+  const extra=s.extra_states||{};
+  document.getElementById('extra-status').textContent='Male: '+extra['male-symbol']+' | Footprints: '+extra.footprints+' | Mist: '+extra.mist;
+  const table=document.getElementById('marks');table.replaceChildren();
+  Object.entries(labels).forEach(([id,label])=>{
+    const row=document.createElement('tr');const name=document.createElement('td');const mark=document.createElement('td');
+    name.textContent=label;mark.textContent=s.available?s.evidence[id]:'Unavailable';row.append(name,mark);table.append(row);
+  });
+}
+async function update(){
+  try{
+    const r=await fetch('/state',{cache:'no-store'});const s=await r.json();
+    show(s);
+  }catch(e){document.getElementById('status').textContent='Bridge stopped or unavailable.';}
+  setTimeout(update,500);
+}update();
+</script></html>

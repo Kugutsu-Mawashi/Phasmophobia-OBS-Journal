@@ -1,0 +1,48 @@
+{
+  "format": 4,
+  "gameassembly_sha256": "44018753d6ad12cfe2087e03a495a63c1142390637dab63867b747063016f18f",
+  "metadata_sha256": "15e06be78e7768a41a9eaefb0246fc2e6bfde3935b46324e36e00cd82ed72747",
+  "slots": {
+    "Network": 107585536,
+    "LevelValues": 107476232
+  },
+  "static_fields": 184,
+  "class_name": 16,
+  "evidence_types": {
+    "0": "None",
+    "1": "EMF",
+    "2": "SpiritBox",
+    "3": "ultraViolet",
+    "4": "GhostOrb",
+    "5": "GhostWritingBook",
+    "6": "Temperature",
+    "7": "DotsProjector"
+  },
+  "class_parent": 88,
+  "build_label": "Unity 6 hotfix \u2014 second file pair supplied 2026-11-24",
+  "journal": {
+    "player_journal": 192,
+    "buttons": 416,
+    "button_evidence": 120,
+    "button_state": 64,
+    "button_journal": 72
+  },
+  "difficulty": {
+    "active": 56,
+    "kind": 24,
+    "types": {
+      "0": "Amateur",
+      "1": "Intermediate",
+      "2": "Professional",
+      "3": "Nightmare",
+      "4": "Insanity",
+      "5": "Challenge",
+      "6": "Custom",
+      "7": "Custom2",
+      "8": "Custom3",
+      "9": "ApocalypseBronze",
+      "10": "ApocalypseSilver",
+      "11": "ApocalypseGold"
+    }
+  }
+}

@@ -23,7 +23,7 @@ class JournalTests(JournalFixture):
         self.player, _ = self.obj('Player')
         self.m.q(network + 0x28, self.player)
         self.journal, _ = self.obj('JournalController')
-        self.m.q(self.player + 0xc0, self.journal)
+        self.m.q(self.player + 0xd0, self.journal)
         self.buttons = self.alloc()
         self.m.q(self.journal + 0x1a0, self.buttons)
         self.m.q(self.buttons + 0x18, 7)
@@ -42,7 +42,7 @@ class JournalTests(JournalFixture):
         self.m.q(self.base + self.p['slots']['LevelValues'], klass)
         self.m.q(klass + 184, statics); self.m.q(statics, self.level_values)
         self.difficulty, _ = self.obj('Difficulty')
-        self.m.q(self.level_values + 0x38, self.difficulty)
+        self.m.q(self.level_values + 0x40, self.difficulty)
         self.m.i(self.difficulty + 0x18, 2)
 
     def test_all_three_states_and_ui_reordering(self):
@@ -56,11 +56,13 @@ class JournalTests(JournalFixture):
     def test_sample_contains_only_journal_and_difficulty(self):
         self.assertEqual(set(self.d.sample()), {'session_key', 'evidence', 'difficulty'})
         self.assertEqual(set(self.p['slots']), {'Network', 'LevelValues'})
+        self.assertEqual(self.p['journal']['player_journal'], 0xd0)
+        self.assertEqual(self.p['difficulty']['active'], 0x40)
 
     def test_active_contract_difficulty_ignores_selected_lobby_difficulty(self):
         selected, _ = self.obj('Difficulty')
         self.m.i(selected + 0x18, 0)
-        self.m.q(self.level_values + 0x40, selected)
+        self.m.q(self.level_values + 0x48, selected)
         self.assertEqual(self.d.sample()['difficulty'], 'Professional')
 
     def test_standard_custom_challenge_and_apocalypse_difficulties(self):

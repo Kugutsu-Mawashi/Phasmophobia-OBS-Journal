@@ -1,7 +1,5 @@
 # PhasJournal
 
-Download: [PhasJournal 2.03.00 ZIP](downloads/PhasJournal_2.03.00.zip)
-
 Version **2.03.00**. A Windows companion that mirrors your own Phasmophobia journal selections into an OBS overlay.
 
 ## Features

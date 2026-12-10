@@ -1,10 +1,10 @@
 {
   "format": 4,
-  "gameassembly_sha256": "c87fb59b0107c0040c6bafa3854e283ec850038019663496712bb44fac508f5e",
-  "metadata_sha256": "4b593ede753d0161e7b358649b8e146564ea76fc5ac3ad210d3808b0f6d948f1",
+  "gameassembly_sha256": "47ffa8851033a8575cd4dec5831c3f6007bd66ecde111b6e7576d76e0f86a4fa",
+  "metadata_sha256": "3851965cc77bfb95aa56080f48c288190e75e62dba0a843096efaa16daa85436",
   "slots": {
-    "Network": 110707008,
-    "LevelValues": 111305448
+    "Network": 110715200,
+    "LevelValues": 111313640
   },
   "static_fields": 184,
   "class_name": 16,
@@ -19,7 +19,7 @@
     "7": "DotsProjector"
   },
   "class_parent": 88,
-  "build_label": "Phasmophobia Unity 6 build supplied 2026-12-08",
+  "build_label": "Phasmophobia Unity 6 build supplied 2026-12-10 · PE .data section rebased +0x2000",
   "journal": {
     "player_journal": 208,
     "buttons": 416,

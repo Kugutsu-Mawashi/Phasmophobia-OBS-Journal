@@ -59,7 +59,10 @@ class JournalMemory:
         return obj
 
     def singleton(self, name):
-        klass = self.ptr(self.base + self.profile['slots'][name])
+        slot = self.base + self.profile['slots'][name]
+        klass = self.ptr(slot)
+        if not klass:
+            raise ReadError(f'{name} singleton pointer is null at RVA 0x{self.profile["slots"][name]:X}.')
         if self.cstring(self.ptr(klass + self.profile['class_name'])) != name:
             raise ReadError('Waiting for game objects to initialise.')
         statics = self.ptr(klass + self.profile['static_fields'])
@@ -114,7 +117,8 @@ if os.name == 'nt':
             actual = C.c_size_t()
             ok = k32.ReadProcessMemory(self.handle, C.c_void_p(address), buffer, size, C.byref(actual))
             if not ok or actual.value != size:
-                raise ReadError('Memory is unavailable; the game may be loading or access may be blocked.')
+                error = C.get_last_error()
+                raise ReadError(f'ReadProcessMemory failed at 0x{address:X} ({actual.value}/{size} bytes; Windows error {error}).')
             return buffer.raw
 
         def alive(self):

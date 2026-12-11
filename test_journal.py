@@ -203,14 +203,14 @@ class BridgeTests(unittest.TestCase):
             with obs_client.open(base + '/state?client=overlay') as r:
                 data = json.load(r)
                 self.assertEqual(data['extra_states']['mist'], 'found')
-                self.assertEqual(data['bridge_version'], '2.02.00')
+                self.assertEqual(data['bridge_version'], '2.05.00')
             for headers in ({'Origin': 'https://streamelements.com', 'X-Phasmo-Control': state.control_token},
                             {'Origin': base}):
                 request = urllib.request.Request(base + '/command', data=b'{"command":"!am"}', headers=headers)
                 with self.assertRaises(urllib.error.HTTPError) as error: control_client.open(request)
                 self.assertEqual(error.exception.code, 403)
-            with obs_client.open(base + '/overlay?v=2.02.00') as r:
-                self.assertIn(b'/local_widget.js?v=2.02.00', r.read())
+            with obs_client.open(base + '/overlay?v=2.05.00') as r:
+                self.assertIn(b'/local_widget.js?v=2.05.00', r.read())
         finally:
             server.shutdown(); server.server_close(); thread.join()
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.05.00
+
+- Correct the Network and LevelValues singleton RVAs using unique data-signature matches in the new DLL. The previous 2.04.00 profile applied only the `.data` section movement and pointed at the wrong globals.
+- Retain the 10 December 2026 binary fingerprints and validated journal object-field layout.
+- Bump bridge, overlay and controls version labels.
+- Synthetic tests pass; live-game verification remains outstanding.
+
 ## 2.04.00
 
 - Update supported fingerprints to the GameAssembly/metadata pair supplied on 10 December 2026.

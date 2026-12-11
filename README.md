@@ -72,7 +72,7 @@ If the bridge reports an unsupported build, do not edit the fingerprints manuall
 
 This release fingerprints the `GameAssembly.dll` and `global-metadata.dat` pair supplied on **10 December 2026**. The original game binaries are not included or redistributed.
 
-The PE `.data` section moved by `0x2000` in the new DLL. The Network and LevelValues singleton globals were re-located by matching unique 32-byte data signatures from the previous supplied build inside the new `.data` section; their final RVAs are not obtained by applying the section shift alone. The metadata type-definition table and object-field layout remain consistent with the preceding supplied pair, so the existing journal field offsets were retained. This is a static binary-layout update with synthetic regression coverage; **live-game operation on this exact update still needs confirmation**. A future game update will be rejected until a matching profile is prepared.
+The PE `.data` section moved by `0x2000` in the new DLL. The Network and LevelValues singleton globals were re-located by matching unique 24-byte data signatures from the previous supplied build inside the new `.data` section; their final RVAs are not obtained by applying the section shift alone. The metadata type-definition table and object-field layout remain consistent with the preceding supplied pair, so the existing journal field offsets were retained. This is a static binary-layout update with synthetic regression coverage; **live-game operation on this exact update still needs confirmation**. A future game update will be rejected until a matching profile is prepared.
 
 ## Development and tests
 

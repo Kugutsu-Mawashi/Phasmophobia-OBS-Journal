@@ -1,6 +1,6 @@
 # PhasJournal
 
-**Version 2.04.00** · Windows companion for Phasmophobia and OBS.
+**Version 2.05.00** · Windows companion for Phasmophobia and OBS.
 
 PhasJournal mirrors the evidence marks in your own in-game journal and the active contract difficulty into a browser overlay. It is a separate, read-only companion: it does not identify the ghost, change journal marks, or write to the game.
 
@@ -33,7 +33,7 @@ No third-party Python packages are required to run the bridge.
 4. Run `Start_Journal_Bridge.bat` from the extracted `PhasJournal` folder.
 5. Open the in-game journal once so its evidence buttons are initialized.
 6. In OBS, add a **Browser Source** with these settings:
-   - URL: `http://127.0.0.1:8765/overlay?v=2.04.00`
+   - URL: `http://127.0.0.1:8765/overlay?v=2.05.00`
    - Width: `1920`
    - Height: `1080`
    - **Local file:** unchecked
@@ -72,7 +72,7 @@ If the bridge reports an unsupported build, do not edit the fingerprints manuall
 
 This release fingerprints the `GameAssembly.dll` and `global-metadata.dat` pair supplied on **10 December 2026**. The original game binaries are not included or redistributed.
 
-The PE `.data` section moved by `0x2000` in the new DLL; the singleton RVAs were rebased by that section movement. The metadata table sizes and object-field layout remain consistent with the preceding supplied pair, so the existing journal field offsets were retained. This is a static binary-layout update with synthetic regression coverage; **live-game operation on this exact update still needs confirmation**. A future game update will be rejected until a matching profile is prepared.
+The PE `.data` section moved by `0x2000` in the new DLL. The Network and LevelValues singleton globals were re-located by matching unique 32-byte data signatures from the previous supplied build inside the new `.data` section; their final RVAs are not obtained by applying the section shift alone. The metadata type-definition table and object-field layout remain consistent with the preceding supplied pair, so the existing journal field offsets were retained. This is a static binary-layout update with synthetic regression coverage; **live-game operation on this exact update still needs confirmation**. A future game update will be rejected until a matching profile is prepared.
 
 ## Development and tests
 
@@ -86,7 +86,7 @@ python package.py
 
 The HTTP integration test requires Node.js and a Python executable named `python3`. Set `PHASMO_TEST_PYTHON` if your Python executable has a different name. The tests use synthetic journal memory and independent local HTTP clients; they do not replace a live-game check.
 
-`package.py` creates `dist/PhasJournal_2.04.00.zip`. The ZIP contains the portable source, overlay assets, tests and Windows launchers. No compiled executable is bundled.
+`package.py` creates `dist/PhasJournal_2.05.00.zip`. The ZIP contains the portable source, overlay assets, tests and Windows launchers. No compiled executable is bundled.
 
 ## Safety and scope
 

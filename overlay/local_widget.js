@@ -1,4 +1,4 @@
-// Local OBS overlay v2.02.00: browser-independent HTTP updates.
+// Local OBS overlay v2.05.00: browser-independent HTTP updates.
 // Paste this whole file into the StreamElements custom widget's JS tab.
 // Journal marks are read from a companion running on the OBS computer.
 // The original broadcaster-only chat listener remains available.
@@ -123,7 +123,7 @@ function applyLocalSnapshot(snapshot) {
     if (item) item.dataset.state = ['default','found','rejected'].indexOf(extra[id]) >= 0 ? extra[id] : 'default';
   });
   refreshGhosts();
-  localStatus(snapshot.demo ? 'DEMO ONLY · V2.02.00' : snapshot.available ? 'JOURNAL LIVE · V2.02.00' : 'WAITING FOR JOURNAL · V2.02.00');
+  localStatus(snapshot.demo ? 'DEMO ONLY · V2.05.00' : snapshot.available ? 'JOURNAL LIVE · V2.05.00' : 'WAITING FOR JOURNAL · V2.05.00');
 }
 function pollLocal() {
   var request = new XMLHttpRequest();
@@ -138,7 +138,7 @@ function pollLocal() {
         if (difficultyLabel) difficultyLabel.textContent = '—';
       }
       setNote(error);
-      localStatus('BRIDGE OFFLINE · V2.02.00');
+      localStatus('BRIDGE OFFLINE · V2.05.00');
     }
     setTimeout(pollLocal, 250);
   }
@@ -157,5 +157,5 @@ function pollLocal() {
 }
 window.overlayState.applyLocalSnapshot = applyLocalSnapshot;
 refreshGhosts();
-localStatus('CONNECTING · V2.02.00');
+localStatus('CONNECTING · V2.05.00');
 pollLocal();

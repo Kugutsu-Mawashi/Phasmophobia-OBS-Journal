@@ -16,7 +16,7 @@ from journal_memory import ReadError, UnsupportedBuild
 
 ROOT = Path(__file__).resolve().parent
 PORT = 8765
-BRIDGE_VERSION = '2.02.00'
+BRIDGE_VERSION = '2.05.00'
 EXTRA_COMMANDS = {'!aw': 'male-symbol', '!as': 'footprints', '!am': 'mist'}
 
 

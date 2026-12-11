@@ -37,3 +37,9 @@ class JournalFixture(unittest.TestCase):
         self.m.put(text, name.encode() + b'\0')
         self.objects[name] = address
         return address, klass
+
+
+class BuildProfileRvaTests(unittest.TestCase):
+    def test_december_10_singleton_locations(self):
+        profile = json.loads((Path(__file__).parent / 'build_profile.json').read_text())
+        self.assertEqual(profile['slots'], {'Network': 0x6996248, 'LevelValues': 0x6a28410})

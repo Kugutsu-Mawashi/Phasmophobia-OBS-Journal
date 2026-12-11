@@ -6,11 +6,11 @@
   table {border-collapse:collapse;width:100%;margin:20px 0} td,th {border:1px solid #444;padding:9px;text-align:left}
   #status {padding:14px;background:#25262a} .note {color:#bbb;line-height:1.6}
 </style>
-<h1>PhasJournal v2.02.00</h1>
+<h1>PhasJournal v2.05.00</h1>
 <p id="difficulty" style="color:#ff334d;font-weight:800">—</p>
 <p id="status">Connecting…</p>
 <p id="overlay-status">Waiting for an overlay connection…</p>
-<p>Local OBS browser source: <a href="/overlay?v=2.02.00" target="_blank">http://127.0.0.1:8765/overlay?v=2.02.00</a></p>
+<p>Local OBS browser source: <a href="/overlay?v=2.05.00" target="_blank">http://127.0.0.1:8765/overlay?v=2.05.00</a></p>
 <p class="note">Set the browser source to 1920 × 1080. The overlay stays transparent.
   Your seven evidence icons follow the journal. The controls below operate the three extra icons
   in the <strong>local version</strong>. Their states are stored in the bridge and shared with OBS.
@@ -43,7 +43,7 @@ function show(s){
   document.getElementById('status').textContent=s.note;
   document.getElementById('difficulty').textContent=(s.available && s.difficulty?s.difficulty:'—');
   const age=s.overlay_last_seen_seconds;
-  document.getElementById('overlay-status').textContent=age===null?'No local overlay connected. Set the OBS URL to /overlay?v=2.02.00 and refresh its cache.':age<3?'Overlay connected — last update '+age+' seconds ago.':'Overlay stopped polling — last update '+age+' seconds ago. Refresh the OBS source.';
+  document.getElementById('overlay-status').textContent=age===null?'No local overlay connected. Set the OBS URL to /overlay?v=2.05.00 and refresh its cache.':age<3?'Overlay connected — last update '+age+' seconds ago.':'Overlay stopped polling — last update '+age+' seconds ago. Refresh the OBS source.';
   const extra=s.extra_states||{};
   document.getElementById('extra-status').textContent='Male: '+extra['male-symbol']+' | Footprints: '+extra.footprints+' | Mist: '+extra.mist;
   const table=document.getElementById('marks');table.replaceChildren();

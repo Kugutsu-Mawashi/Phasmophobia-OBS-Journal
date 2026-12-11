@@ -1,11 +1,11 @@
 # PhasJournal versioning
 
-Current version: **2.02.00**
+Current version: **2.05.00**
 
 Format: `major.functionality.aesthetic`.
 
-- Aesthetic-only release: `2.02.00` -> `2.02.01`.
-- Functionality release: `2.02.00` -> `2.03.00` (reset the last component).
+- Aesthetic-only release: `2.05.00` -> `2.05.01`.
+- Functionality release: `2.05.00` -> `2.06.00` (reset the last component).
 - A release containing both uses the functionality increment.
 - Keep at least two digits for the middle and last components.
 - Do not change the major number unless explicitly requested.

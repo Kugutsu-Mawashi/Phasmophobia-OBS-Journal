@@ -40,6 +40,6 @@ class JournalFixture(unittest.TestCase):
 
 
 class BuildProfileRvaTests(unittest.TestCase):
-    def test_december_10_singleton_locations(self):
+    def test_december_23_singleton_locations(self):
         profile = json.loads((Path(__file__).parent / 'build_profile.json').read_text())
-        self.assertEqual(profile['slots'], {'Network': 0x6996248, 'LevelValues': 0x6a28410})
+        self.assertEqual(profile['slots'], {'Network': 0x68eef08, 'LevelValues': 0x6981698})
